@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Change Password — {{ profile.name }}{% endblock %}
+{% block content %}
+<main class="form-page">
+  <div class="form-glow"></div>
+  <div class="form-wrap reveal">
+    <a class="back-link" href="{{ url_for('home') }}">← Back To The Profile</a>
+    <div class="section-head">
+      <span class="section-tag">🔑</span>
+      <h2>Change password</h2>
+    </div>
+
+    <form method="post" class="project-form">
+      <label>
+        Current password
+        <input type="password" name="current_password" required autofocus placeholder="Enter current password">
+      </label>
+      <label>
+        New password
+        <input type="password" name="new_password" required placeholder="At least 4 characters">
+      </label>
+      <label>
+        Confirm new password
+        <input type="password" name="confirm_password" required placeholder="Type it again">
+      </label>
+      <button type="submit" class="btn btn--primary">Update Password</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

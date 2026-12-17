@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}New Project — {{ profile.name }}{% endblock %}
+{% block content %}
+<main class="form-page">
+  <div class="form-glow"></div>
+  <div class="form-wrap reveal">
+    <a class="back-link" href="{{ url_for('home') }}">← Back To The Profile</a>
+    <div class="section-head">
+      <span class="section-tag">+</span>
+      <h2>Add a new project</h2>
+    </div>
+
+    <form method="post" class="project-form">
+      <label>
+        Project Name *
+        <input type="text" name="title" required value="{{ form.title or '' }}" placeholder="Ex: Sales Dashboard">
+      </label>
+
+      <label>
+        Description
+        <textarea name="description" rows="4" placeholder="Explain your project briefly">{{ form.description or '' }}</textarea>
+      </label>
+
+      <label>
+        Tools / Software Used
+        <input type="text" name="tools" placeholder="Ex: Excel, Power BI, SQL" value="{{ form.tools or '' }}">
+      </label>
+
+      <div class="form-row">
+        <label>
+          Status
+          <select name="status">
+            <option value="In Progress" {% if form.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if form.status == 'Completed' %}selected{% endif %}>Done</option>
+            <option value="Planned" {% if form.status == 'Planned' %}selected{% endif %}>Planning</option>
+          </select>
+        </label>
+
+        <label>
+          Progress (%)
+          <input type="number" name="progress" min="0" max="100" value="{{ form.progress or 0 }}">
+        </label>
+      </div>
+
+      <label>
+        Link (Optional)
+        <input type="url" name="link" placeholder="https://..." value="{{ form.link or '' }}">
+      </label>
+
+      <button type="submit" class="btn btn--primary">Save Project</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

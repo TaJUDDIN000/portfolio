@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Owner Login — {{ profile.name }}{% endblock %}
+{% block content %}
+<main class="form-page">
+  <div class="form-glow"></div>
+  <div class="form-wrap reveal">
+    <a class="back-link" href="{{ url_for('home') }}">← Back To The Profile</a>
+    <div class="section-head">
+      <span class="section-tag">🔒</span>
+      <h2>Owner login</h2>
+    </div>
+
+    <form method="post" class="project-form">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <label>
+        Password
+        <input type="password" name="password" required autofocus placeholder="Enter owner password">
+      </label>
+      <button type="submit" class="btn btn--primary">Login</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

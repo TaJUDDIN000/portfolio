@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile — {{ profile.name }}{% endblock %}
+{% block content %}
+<main class="form-page form-page--wide">
+  <div class="form-glow"></div>
+  <div class="form-wrap reveal">
+    <a class="back-link" href="{{ url_for('home') }}">← Back To The Profile</a>
+    <div class="section-head">
+      <span class="section-tag">✎</span>
+      <h2>Edit profile</h2>
+    </div>
+
+    <form method="post" class="project-form admin-form" enctype="multipart/form-data">
+
+      <h3 class="admin-form-head">Basic info</h3>
+      <div class="admin-photo-row">
+        <img src="{{ resolve_media_url(profile.photo) }}" alt="Current photo" class="admin-photo-preview">
+        <label class="admin-photo-upload">Profile photo <span class="admin-form-hint">(upload to replace — png, jpg, jpeg, webp)</span>
+          <input type="file" name="photo_file" accept=".png,.jpg,.jpeg,.webp">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Full name
+          <input type="text" name="name" value="{{ profile.name or '' }}">
+        </label>
+        <label>Title
+          <input type="text" name="title" value="{{ profile.title or '' }}">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Kicker (short line under your name)
+          <input type="text" name="kicker" value="{{ profile.kicker or '' }}">
+        </label>
+        <label>Tagline
+          <input type="text" name="tagline" value="{{ profile.tagline or '' }}">
+        </label>
+      </div>
+      <label>Bio (short, under your name)
+        <textarea name="bio" rows="2">{{ profile.bio or '' }}</textarea>
+      </label>
+      <label>About (the "About Me" section)
+        <textarea name="about" rows="5">{{ profile.about or '' }}</textarea>
+      </label>
+      <label>Resume file path (leave empty to hide the "Download CV" button)
+        <input type="text" name="resume_file" value="{{ profile.resume_file or '' }}" placeholder="files/resume.pdf">
+      </label>
+      <label>Or upload a resume PDF <span class="admin-form-hint">(this replaces the path above automatically)</span>
+        <input type="file" name="resume_file_upload" accept=".pdf">
+      </label>
+
+      <h3 class="admin-form-head">Contact</h3>
+      <div class="form-row">
+        <label>Email
+          <input type="email" name="email" value="{{ profile.email or '' }}">
+        </label>
+        <label>Phone
+          <input type="text" name="phone" value="{{ profile.phone or '' }}">
+        </label>
+      </div>
+      <label>Location
+        <input type="text" name="location" value="{{ profile.location or '' }}">
+      </label>
+
+      <h3 class="admin-form-head">Social links (leave empty to hide an icon)</h3>
+      <div class="form-row">
+        <label>LinkedIn URL
+          <input type="url" name="linkedin" value="{{ profile.social_links.linkedin or '' }}">
+        </label>
+        <label>GitHub URL
+          <input type="url" name="github" value="{{ profile.social_links.github or '' }}">
+        </label>
+      </div>
+      <label>WhatsApp link (e.g. https://wa.me/8801...)
+        <input type="url" name="whatsapp" value="{{ profile.social_links.whatsapp or '' }}">
+      </label>
+
+      <h3 class="admin-form-head">Stats strip <span class="admin-form-hint">(numbers count up automatically on the page)</span></h3>
+      <div class="repeat-list" id="statsList">
+        {% for stat in profile.stats %}
+        <div class="repeat-row">
+          <input type="text" name="stat_value" value="{{ stat.value }}" placeholder="Ex: 2+ or 60%" class="repeat-col-sm">
+          <input type="text" name="stat_label" value="{{ stat.label }}" placeholder="Ex: Years Experience" class="repeat-col-lg">
+          <button type="button" class="row-remove" aria-label="Remove">✕</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn--ghost btn--small add-row" data-target="statsList" data-template="statRow">+ Add stat</button>
+
+      <h3 class="admin-form-head">Skills <span class="admin-form-hint">(one per line)</span></h3>
+      <label>
+        <textarea name="skills_text" rows="5">{{ profile.skills|join('\n') }}</textarea>
+      </label>
+
+      <h3 class="admin-form-head">Work experience</h3>
+      <div class="repeat-list" id="expList">
+        {% for job in profile.experience %}
+        <div class="repeat-row repeat-row--block">
+          <div class="form-row">
+            <input type="text" name="exp_role" value="{{ job.role }}" placeholder="Role">
+            <input type="text" name="exp_company" value="{{ job.company }}" placeholder="Company">
+          </div>
+          <input type="text" name="exp_period" value="{{ job.period }}" placeholder="Ex: Aug 2026 – Present">
+          <textarea name="exp_description" rows="2" placeholder="Short description">{{ job.description }}</textarea>
+          <button type="button" class="row-remove row-remove--block" aria-label="Remove">✕ Remove this job</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn--ghost btn--small add-row" data-target="expList" data-template="expRow">+ Add job</button>
+
+      <h3 class="admin-form-head">Education</h3>
+      <div class="repeat-list" id="eduList">
+        {% for ed in profile.education %}
+        <div class="repeat-row repeat-row--block">
+          <input type="text" name="edu_degree" value="{{ ed.degree }}" placeholder="Degree / certificate">
+          <div class="form-row">
+            <input type="text" name="edu_institution" value="{{ ed.institution }}" placeholder="Institution">
+            <input type="text" name="edu_period" value="{{ ed.period }}" placeholder="Ex: 2022 – 2025">
+          </div>
+          <button type="button" class="row-remove row-remove--block" aria-label="Remove">✕ Remove this entry</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn--ghost btn--small add-row" data-target="eduList" data-template="eduRow">+ Add education</button>
+
+      <button type="submit" class="btn btn--primary" style="margin-top: 10px;">Save Changes</button>
+    </form>
+  </div>
+</main>
+
+<!-- Hidden templates the "+ Add" buttons clone -->
+<template id="statRow">
+  <div class="repeat-row">
+    <input type="text" name="stat_value" placeholder="Ex: 2+ or 60%" class="repeat-col-sm">
+    <input type="text" name="stat_label" placeholder="Ex: Years Experience" class="repeat-col-lg">
+    <button type="button" class="row-remove" aria-label="Remove">✕</button>
+  </div>
+</template>
+
+<template id="expRow">
+  <div class="repeat-row repeat-row--block">
+    <div class="form-row">
+      <input type="text" name="exp_role" placeholder="Role">
+      <input type="text" name="exp_company" placeholder="Company">
+    </div>
+    <input type="text" name="exp_period" placeholder="Ex: Aug 2026 – Present">
+    <textarea name="exp_description" rows="2" placeholder="Short description"></textarea>
+    <button type="button" class="row-remove row-remove--block" aria-label="Remove">✕ Remove this job</button>
+  </div>
+</template>
+
+<template id="eduRow">
+  <div class="repeat-row repeat-row--block">
+    <input type="text" name="edu_degree" placeholder="Degree / certificate">
+    <div class="form-row">
+      <input type="text" name="edu_institution" placeholder="Institution">
+      <input type="text" name="edu_period" placeholder="Ex: 2022 – 2025">
+    </div>
+    <button type="button" class="row-remove row-remove--block" aria-label="Remove">✕ Remove this entry</button>
+  </div>
+</template>
+{% endblock %}

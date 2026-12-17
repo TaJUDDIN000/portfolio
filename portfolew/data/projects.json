@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "title": "Sales Dashboard",
+    "description": "Excel sales dashboard built with PivotTables, slicers and charts.",
+    "tools": "Excel, Power BI",
+    "progress": 100,
+    "status": "Completed",
+    "link": ""
+  }
+]

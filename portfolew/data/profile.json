@@ -1,0 +1,63 @@
+{
+  "name": "Taj Uddin Ahmed Badol",
+  "title": "MIS Specialist & Data Analyst",
+  "kicker": "MIS Specialist & Data Analyst, Reporting",
+  "tagline": "Career Objective",
+  "bio": "MIS Specialist & Data Analyst | Turning complex data into clear, actionable insights through Automated Dashboards, Advanced Excel, and Business Reporting. Helping teams make smarter, faster decisions.",
+  "about": "Hello! I'm Tajuddin Ahmed Badal. I am an aspiring Data Analyst and MIS Reporting professional with a strong interest in Data Analysis, Business Intelligence, and Reporting. My career goal is to become a skilled Data Analyst and MIS Reporting professional. I am continuously learning and improving my technical and analytical skills to build a successful career in the data-driven business world. I believe in continuous learning, accuracy, problem-solving, and turning data into valuable business insights.",
+  "photo": "img/profile.jpg",
+  "resume_file": "https://drive.google.com/uc?export=download&id=1TanYLnIlfbIo_t1OZ-I0EGLdGwyMdFiw",
+  "email": "tajuddinahmedbadol@gmail.com",
+  "phone": "+8801309911625",
+  "location": "Mirpur-1, Dhaka 1216",
+  "social_links": {
+    "linkedin": "https://www.linkedin.com/in/taj-uddin-ahmed-badol/",
+    "github": "https://github.com/your-github-username",
+    "whatsapp": "https://wa.me/8801309911625"
+  },
+  "stats": [
+    {
+      "value": "2+",
+      "label": "Years Experience"
+    },
+    {
+      "value": "2+",
+      "label": "Projects Completed"
+    },
+    {
+      "value": "5+",
+      "label": "Rows Processed (lakh)"
+    },
+    {
+      "value": "60%",
+      "label": "Excel / Reporting Focus"
+    }
+  ],
+  "skills": [
+    "Excel",
+    "MS Word",
+    "Power BI",
+    "HTML & CSS",
+    "Data Analysis"
+  ],
+  "experience": [
+    {
+      "role": "Executive",
+      "company": "Ambala Fintech",
+      "period": "Aug 2026 – Present",
+      "description": "Works in the Recovery Team, with responsibilities including collecting, organizing, verifying, and maintaining customer and recovery-related data."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Diploma in Engineering (Cst)",
+      "institution": "Rajshahi Polytechnic Institute (Mechanical)",
+      "period": "2022 – 2025"
+    },
+    {
+      "degree": "Secondary School Certificate",
+      "institution": "Technical Training Center",
+      "period": "2019 – 2021"
+    }
+  ]
+}
